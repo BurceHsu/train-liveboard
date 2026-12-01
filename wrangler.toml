@@ -33,9 +33,11 @@ binding = "TOKEN_KV"
 id = "b053a6ff7eff467086d6423b65be1a03"
 
 # Staging only keeps its token alive: it shares the API key, so prefetching
-# there would spend production's quota.
+# there would spend production's quota. It runs as often as production so a
+# rate-limited token request is retried minutes later: an every-2-hours,
+# on-the-hour schedule kept hitting TDX's per-IP limit (2026-11-30).
 [env.staging.triggers]
-crons = ["0 */2 * * *"]
+crons = ["*/5 * * * *"]
 
 [env.staging.vars]
 PREFETCH = "off"
