@@ -6,26 +6,31 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="台鐵看板" />
-<meta name="theme-color" content="#0f172a" />
+<meta name="theme-color" content="#0f2344" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
-<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%9A%86%3C/text%3E%3C/svg%3E" />
+<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f2344'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%9A%86%3C/text%3E%3C/svg%3E" />
 <title>台鐵即時看板</title>
 <style>
   :root {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --accent: #f9a8c4;
-    --delay: #f87171;
-    --suspended: #94a3b8;
+    /* Winter skin: a snowy night, ice-blue buttons. */
+    --bg: #0f2344;
+    --bg-low: #214a7c;
+    --card: #1c3a66;
+    --text: #f4f9ff;
+    --muted: #abc4e4;
+    --accent: #bfe6ff;
+    --on-accent: #0d2a4f;
+    --line: rgba(171, 196, 228, 0.3);
+    --snow-ground: #cfe6fb;
+    --delay: #ff9a9a;
+    --suspended: #abc4e4;
   }
   * { box-sizing: border-box; }
+  html { background: var(--bg); }
   html, body {
     margin: 0;
     padding: 0;
-    background: var(--bg);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
     -webkit-tap-highlight-color: transparent;
@@ -79,7 +84,7 @@
   }
   .mode-switch button[aria-pressed="true"] {
     background: var(--accent);
-    color: #4a1730;
+    color: var(--on-accent);
   }
   .board-title {
     font-size: 17px;
@@ -96,7 +101,7 @@
     min-width: 0;
     background: var(--card);
     color: var(--text);
-    border: 1px solid rgba(148, 163, 184, 0.3);
+    border: 1px solid var(--line);
     border-radius: 12px;
     padding: 10px 12px;
     font-size: 14px;
@@ -113,7 +118,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 10px 2px;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    border-bottom: 1px solid rgba(171, 196, 228, 0.18);
   }
   .train:last-child { border-bottom: none; }
   .train.suspended { opacity: 0.55; }
@@ -168,7 +173,7 @@
     display: block;
     width: 100%;
     padding: 11px;
-    border: 1px solid rgba(148, 163, 184, 0.3);
+    border: 1px solid var(--line);
     border-radius: 12px;
     background: transparent;
     color: var(--accent);
@@ -205,7 +210,7 @@
     border: none;
     border-radius: 14px;
     background: var(--accent);
-    color: #4a1730;
+    color: var(--on-accent);
     font-size: 16px;
     font-weight: 700;
   }
@@ -217,7 +222,7 @@
   }
   .cat-head {
     width: 33px;
-    height: 27px;
+    height: 33px;
     display: block;
   }
   .paw {
@@ -233,13 +238,13 @@
     align-items: center;
     gap: 6px;
   }
-  .state-cat .cat-head { width: 44px; height: 36px; }
+  .state-cat .cat-head { width: 44px; height: 44px; }
   .loading .cat-head { animation: hop 0.7s infinite; }
   @keyframes hop {
     0%, 49% { transform: translateY(0); }
     50%, 100% { transform: translateY(-4px); }
   }
-  .cat-sleep { width: 93px; height: 72px; display: block; }
+  .cat-sleep { width: 93px; height: 78px; display: block; }
   .px-Z, .px-z { animation: blink 2.4s ease-in-out infinite; }
   .px-z { animation-delay: 0.8s; }
   @keyframes blink {
@@ -253,10 +258,12 @@
     display: flex;
     justify-content: center;
     align-items: flex-end;
+    gap: 14px;
     overflow: hidden;
-    border-bottom: 4px solid var(--card);
+    border-bottom: 8px solid var(--snow-ground);
+    border-radius: 0 0 6px 6px;
   }
-  .cat-full { display: block; flex: none; }
+  .cat-full, .scenery { display: block; flex: none; }
   .cat-hop { animation: cat-hop 5s steps(1) infinite; }
   .tail-up { animation: tail-up 0.9s steps(1) infinite; }
   .tail-out { visibility: hidden; animation: tail-out 0.9s steps(1) infinite; }
@@ -302,7 +309,7 @@
     align-items: center;
     justify-content: center;
     padding: 16px;
-    background: rgba(2, 6, 23, 0.72);
+    background: rgba(5, 14, 32, 0.76);
   }
   .settings-overlay[hidden] { display: none; }
   .settings-card {
@@ -339,7 +346,7 @@
     padding: 11px 12px;
     background: var(--bg);
     color: var(--text);
-    border: 1px solid rgba(148, 163, 184, 0.3);
+    border: 1px solid var(--line);
     border-radius: 12px;
     font-size: 15px;
     font-family: inherit;
@@ -356,12 +363,44 @@
     font-size: 12px;
     margin: 6px 0 0;
   }
+  /* Falling snow sits behind everything, so it never covers a train time. */
+  .sky {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: linear-gradient(180deg, var(--bg), var(--bg-low));
+  }
+  .flake {
+    position: absolute;
+    top: -8px;
+    background: #fff;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translate(var(--drift), calc(100vh + 16px)); }
+  }
+  .card, .mode-switch, .settings-card { position: relative; }
+  .card::before, .mode-switch::before, .settings-card::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 10px;
+    right: 10px;
+    height: 8px;
+    border-radius: 4px 4px 0 0;
+    background: var(--snowcap) repeat-x left top / 48px 8px;
+    pointer-events: none;
+  }
   @media (prefers-reduced-motion: reduce) {
+    .flake { display: none; }
     .loading .cat-head, .px-Z, .px-z, .cat-hop, .tail-up, .tail-out, .blink { animation: none; }
   }
 </style>
 </head>
 <body>
+<div class="sky" id="sky" aria-hidden="true"></div>
 <div class="wrap">
   <header>
     <h1><span id="headerCat"></span>台鐵即時看板</h1>
@@ -406,7 +445,7 @@
   </p>
 
   <div class="cat-stage" id="footerCat"></div>
-  <p class="bye">出門小心，喵～</p>
+  <p class="bye">天冷多穿一件，出門小心喵～</p>
 </div>
 
 <div class="settings-overlay" id="settings" hidden>
@@ -434,17 +473,25 @@
     M: "#4a4250", // mouth
     B: "#f9c2d4", // blush
     S: "#9aa3b5", // toe lines
-    O: "#64748b", // outline so black fur shows on the dark page
-    Z: "#94a3b8",
-    z: "#94a3b8",
+    O: "#8fb0d8", // outline so black fur shows on the dark page
+    Z: "#d6e8ff",
+    z: "#d6e8ff",
+    R: "#e5484d", // wool hat and scarf
+    D: "#a8243a", // darker wool stripe
+    H: "#eef6ff", // snow
+    E: "#2f8f6b", // pine
+    T: "#8a5a3b", // wood
+    N: "#ff9f43", // carrot
     X: "currentColor",
   };
   const W20 = "W".repeat(20);
   const CAT_TOP = [
-    "..K..............K..",
-    ".KKK............KKK.",
-    ".KKWK..........KWKK.",
-    ".KKKKKKKWWWWKKKKKKK.",
+    ".........HH.........",
+    "........HHHH........",
+    "..K.....RRRR.....K..",
+    ".KKK...RRRRRR...KKK.",
+    ".KKWK.RRRRRRRR.KWKK.",
+    ".KKKKDHDHDHDHDHKKKK.",
     "WKKKKKKWWWWWWKKKKKKW",
     "WWKKKKWWWWWWWWKKKKWW",
     "WWWKKWWWWWWWWWWKKWWW",
@@ -469,6 +516,59 @@
     ".KKKKWWWWWWWWWWWKKKK",
     ".KKKKWWSWWWWSWWWKKK.",
     "..KKWWWSWWWWSWWWKK..",
+  ];
+  // The scarf under the chin: two rows on the head-only sprite, and a knot
+  // with a hanging end laid over the first rows of either body.
+  const FACE_SCARF = ["..RRRRRRRRRRRRRRRR..", "...DDDDDDDDDRRR....."];
+  const BODY_SCARF = [
+    "..RRRRRRRRRRRRRRR...",
+    "..DDDDDDDDDDDDDD....",
+    "...........RRR......",
+    "...........RRR......",
+    "...........D.D......",
+  ];
+  const wearScarf = (body) =>
+    body.map((row, y) =>
+      [...row].map((ch, x) => (BODY_SCARF[y]?.[x] && BODY_SCARF[y][x] !== "." ? BODY_SCARF[y][x] : ch)).join("")
+    );
+  const PINE_ROWS = [
+    ".....H.....",
+    "....HHH....",
+    "...HEEEH...",
+    "..EEEEEEE..",
+    "....EEE....",
+    "...HEEEH...",
+    "..HEEEEEH..",
+    ".EEEEEEEEE.",
+    "...EEEEE...",
+    "..HEEEEEH..",
+    ".HEEEEEEEH.",
+    "EEEEEEEEEEE",
+    "....TTT....",
+    "....TTT....",
+  ];
+  const SNOWMAN_ROWS = [
+    ".....KKK.....",
+    ".....KKK.....",
+    "...KKKKKKK...",
+    "....HHHHH....",
+    "...HKHHHKH...",
+    "...HHHNNNN...",
+    "....HHHHH....",
+    "T..RRRRRRR..T",
+    ".THHHHHRRHHT.",
+    ".HHHHKHRRHHH.",
+    ".HHHHHHHHHHH.",
+    ".HHHHKHHHHHH.",
+    "..HHHHHHHHH..",
+    "...HHHHHHH...",
+  ];
+  // A strip of snow with drips, repeated along the top of the cards.
+  const SNOWCAP_ROWS = [
+    "HHHHHHHHHHHHHHHHHHHHHHHH",
+    "HHHHHHHHHHHHHHHHHHHHHHHH",
+    ".HHH....HHHHH.....HHHH..",
+    "..H......HH........H....",
   ];
   const PAW_ROWS = [
     "..XX.XX..",
@@ -513,12 +613,13 @@
   const pixelSvg = (rows, cls) =>
     `<svg class="${cls}" viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${pixelRects(rows)}</svg>`;
 
-  const CAT_FACE = outlined([...CAT_TOP, ...CAT_EYES_OPEN, ...CAT_MOUTH]);
+  const catFace = (mouth) => outlined([...CAT_TOP, ...CAT_EYES_OPEN, ...mouth, ...FACE_SCARF]);
+  const CAT_FACE = catFace(CAT_MOUTH);
   const catFaceSvg = ({ sad = false } = {}) =>
-    pixelSvg(sad ? outlined([...CAT_TOP, ...CAT_EYES_OPEN, ...CAT_MOUTH_SAD]) : CAT_FACE, "cat-head");
+    pixelSvg(sad ? catFace(CAT_MOUTH_SAD) : CAT_FACE, "cat-head");
 
   function sleepingCatSvg() {
-    const rows = [...CAT_TOP, ...CAT_EYES_SHUT, ...CAT_MOUTH, ...CAT_BODY].map((r) => [
+    const rows = [...CAT_TOP, ...CAT_EYES_SHUT, ...CAT_MOUTH, ...wearScarf(CAT_BODY)].map((r) => [
       ...r.padEnd(29, "."),
     ]);
     const stamp = (x, y, art) =>
@@ -539,13 +640,14 @@
     "..KKWWWSWWWWSWWW....",
   ];
   // [row, firstCol, lastCol] runs, drawn only where the body leaves the cell empty.
-  const TAIL_UP = [[14, 21, 22], [15, 21, 22], [16, 20, 22], [17, 19, 21], [18, 18, 20], [19, 17, 19], [20, 16, 19], [21, 16, 18]];
-  const TAIL_OUT = [[18, 22, 23], [19, 20, 23], [20, 17, 23], [21, 16, 22]];
+  const TAIL_UP = [[16, 21, 22], [17, 21, 22], [18, 20, 22], [19, 19, 21], [20, 18, 20], [21, 17, 19], [22, 16, 19], [23, 16, 18]];
+  const TAIL_OUT = [[20, 22, 23], [21, 20, 23], [22, 17, 23], [23, 16, 22]];
 
   function fullCatSvg() {
     const pad = (rows) => rows.map((r) => r.padEnd(24, "."));
-    const base = pad([...CAT_TOP, ...CAT_EYES_OPEN, ...CAT_MOUTH, ...CAT_BODY_SIT]);
-    const blinking = pad([...CAT_TOP, ...CAT_EYES_SHUT, ...CAT_MOUTH, ...CAT_BODY_SIT]);
+    const body = wearScarf(CAT_BODY_SIT);
+    const base = pad([...CAT_TOP, ...CAT_EYES_OPEN, ...CAT_MOUTH, ...body]);
+    const blinking = pad([...CAT_TOP, ...CAT_EYES_SHUT, ...CAT_MOUTH, ...body]);
     const withTail = (runs) =>
       base.map((row, y) =>
         [...row]
@@ -580,21 +682,43 @@
 
   document.getElementById("headerCat").innerHTML = catFaceSvg();
   const footerCat = document.getElementById("footerCat");
-  footerCat.innerHTML = fullCatSvg();
-  // Fill whatever room is left under the content, in whole-pixel steps so the sprite stays crisp.
+  footerCat.innerHTML =
+    pixelSvg(outlined(PINE_ROWS), "scenery") + fullCatSvg() + pixelSvg(outlined(SNOWMAN_ROWS), "scenery");
+  // Fill whatever room is left under the content, in whole-pixel steps so the sprites stay crisp.
   new ResizeObserver(() => {
-    const svg = footerCat.firstElementChild;
-    const [, , w, h] = svg.getAttribute("viewBox").split(" ").map(Number);
-    const px = Math.max(2, Math.min(6, Math.floor((footerCat.clientHeight - 4) / h)));
-    svg.style.width = `${w * px}px`;
-    svg.style.height = `${h * px}px`;
-  }).observe(footerCat);
-  document.querySelectorAll(".paw-slot").forEach((el) => (el.innerHTML = PAW_SVG));
-  document.getElementById("favicon").href =
-    "data:image/svg+xml," +
-    encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -4 26 26" shape-rendering="crispEdges"><rect x="-2" y="-4" width="26" height="26" fill="#a7f3d0"/>${pixelRects(CAT_FACE)}</svg>`
+    const sprites = [...footerCat.children].map((svg) => {
+      const [, , w, h] = svg.getAttribute("viewBox").split(" ").map(Number);
+      return { svg, w, h };
+    });
+    const tallest = Math.max(...sprites.map((s) => s.h));
+    const columns = sprites.reduce((sum, s) => sum + s.w, 0);
+    const px = Math.max(
+      2,
+      Math.min(6, Math.floor((footerCat.clientHeight - 4) / tallest), Math.floor((footerCat.clientWidth - 28) / columns))
     );
+    for (const { svg, w, h } of sprites) {
+      svg.style.width = `${w * px}px`;
+      svg.style.height = `${h * px}px`;
+    }
+  }).observe(footerCat);
+
+  const svgUrl = (svg) => "data:image/svg+xml," + encodeURIComponent(svg);
+  document.documentElement.style.setProperty(
+    "--snowcap",
+    `url("${svgUrl(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 4" shape-rendering="crispEdges">${pixelRects(SNOWCAP_ROWS)}</svg>`
+    )}")`
+  );
+  const between = (min, max) => min + Math.random() * (max - min);
+  document.getElementById("sky").innerHTML = Array.from({ length: 36 }, (_, i) => {
+    const size = [2, 3, 3, 4, 5][i % 5];
+    const seconds = between(8, 18);
+    return `<i class="flake" style="left:${between(0, 100)}%;width:${size}px;height:${size}px;opacity:${between(0.35, 0.85)};--drift:${between(-40, 40)}px;animation-duration:${seconds}s;animation-delay:-${between(0, seconds)}s"></i>`;
+  }).join("");
+  document.querySelectorAll(".paw-slot").forEach((el) => (el.innerHTML = PAW_SVG));
+  document.getElementById("favicon").href = svgUrl(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 26 26" shape-rendering="crispEdges"><rect x="-2" y="-2" width="26" height="26" fill="#bfe6ff"/>${pixelRects(CAT_FACE)}</svg>`
+  );
 
   const DEFAULT_COUNT = 3; // show the N nearest trains by default
   const REFRESH_MS = 3 * 60 * 1000; // match the backend's live-board cache window
